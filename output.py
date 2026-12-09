@@ -54,5 +54,20 @@ print(f"Demand factor          : {demand_factor:.2f} (connected load assumed {CO
 print(f"Diversity factor       : {diversity_factor:.2f} (across the 3 sub-meters)")
 print(f"Peak after shifting {SHIFT_FRACTION:.0%} of {PEAK_HOURS[0]}-{PEAK_HOURS[-1]+1}h load: "
       f"{new_peak:.2f} kW ({(peak-new_peak)/peak:.1%} reduction)")
+#Charts
+fig,ax=plt.subplots(1,2,figsize=(12,4))
+ax[0].plot(weekday.index,weekday.values,label="Weekday")
+ax[0].plot(weekend.index,weekend.values,label="Weekend")
+ax[0].set(title="Average daily load curve",xlabel="Hour of day",ylabel="kW")
+ax[0].grid()
+ax[0].legend()
+ax[1].plot(hourly.groupby(hourly.index.hour).mean(),label="Original")
+ax[1].plot(shifted.groupby(shifted.index.hour).mean(),label="After load Shifting")
+ax[1].set(title="Effect of Loade Shifting",xlabel="Hour of day",ylabel="kW")
+ax[1].grid()
+ax[1].legend()
+plt.tight_layout()
+plt.savefig("load_study.png",dpi=150)
+print("Chart Saved:load_study.png")
 
 
